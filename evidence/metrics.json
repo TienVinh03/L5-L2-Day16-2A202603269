@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "methods": [
+    {
+      "method": "baseline",
+      "k": 20,
+      "checked": 20,
+      "correct": 13,
+      "precision_at_k": 0.65,
+      "scene_groups_estimated": 20,
+      "unknown_scene_count": 0
+    },
+    {
+      "method": "proposed",
+      "k": 20,
+      "checked": 20,
+      "correct": 8,
+      "precision_at_k": 0.4,
+      "scene_groups_estimated": 20,
+      "unknown_scene_count": 0
+    }
+  ],
+  "difference_percentage_points": -25.0,
+  "scene_basis": "visual estimates among selected images; source scene IDs unavailable",
+  "reviewer_type": "Codex visual inspection; requires team review before submission"
+}

@@ -1,0 +1,22 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "k": 20,
+  "seed": 16,
+  "baseline": "a pedestrian in a street",
+  "positive": [
+    "a street photo with a pedestrian walking on the ground",
+    "a street photo with a person standing on the sidewalk",
+    "a street photo with people walking beside traffic"
+  ],
+  "negative": [
+    "a street photo with motorcycle riders and no pedestrians",
+    "a street photo with people sitting on scooters and motorcycles",
+    "a street photo with only cars and no people on foot"
+  ],
+  "scoring": "mean_positive_cosine_minus_max_negative_cosine",
+  "tie_break": "sample_id ascending",
+  "locked_on": "2026-11-30; before retrieval and top-K verification",
+  "scenario": "Ảnh đường phố có ít nhất một người thật đi bộ hoặc đứng trên mặt đất, bao gồm vỉa hè; loại trừ người đang ngồi trên xe.",
+  "verification_rule": "Đúng khi nhìn rõ ít nhất một người thật đang đi bộ hoặc đứng trên mặt đất trong cảnh đường phố. Người chỉ xuất hiện trên xe, biển quảng cáo, phản chiếu hoặc ảnh quá mơ hồ để xác nhận không đủ điều kiện. Không suy ra chuyển động từ ảnh tĩnh."
+}

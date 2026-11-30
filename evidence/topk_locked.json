@@ -1,0 +1,242 @@
+[
+  {
+    "method": "baseline",
+    "rank": 1,
+    "sample_id": "img-996368a0ba3c07f9",
+    "score": 0.29042840003967285
+  },
+  {
+    "method": "baseline",
+    "rank": 2,
+    "sample_id": "img-3726bbf300ac92e0",
+    "score": 0.28415605425834656
+  },
+  {
+    "method": "baseline",
+    "rank": 3,
+    "sample_id": "img-3b68a7a642b6d89c",
+    "score": 0.28331848978996277
+  },
+  {
+    "method": "baseline",
+    "rank": 4,
+    "sample_id": "img-157ff9428c64ee20",
+    "score": 0.2769938111305237
+  },
+  {
+    "method": "baseline",
+    "rank": 5,
+    "sample_id": "img-c191c74345c37d40",
+    "score": 0.27574917674064636
+  },
+  {
+    "method": "baseline",
+    "rank": 6,
+    "sample_id": "img-0aaefa4f8439e0a6",
+    "score": 0.27558574080467224
+  },
+  {
+    "method": "baseline",
+    "rank": 7,
+    "sample_id": "img-887aae91a1be6fe4",
+    "score": 0.27403724193573
+  },
+  {
+    "method": "baseline",
+    "rank": 8,
+    "sample_id": "img-fa915641d70d2712",
+    "score": 0.2726189196109772
+  },
+  {
+    "method": "baseline",
+    "rank": 9,
+    "sample_id": "img-5aeb509ea75e2c9f",
+    "score": 0.2726176381111145
+  },
+  {
+    "method": "baseline",
+    "rank": 10,
+    "sample_id": "img-710a2a2b86ca6c31",
+    "score": 0.27222740650177
+  },
+  {
+    "method": "baseline",
+    "rank": 11,
+    "sample_id": "img-86f6b66133e1082b",
+    "score": 0.2719680368900299
+  },
+  {
+    "method": "baseline",
+    "rank": 12,
+    "sample_id": "img-389e5da5dac690f3",
+    "score": 0.2703661024570465
+  },
+  {
+    "method": "baseline",
+    "rank": 13,
+    "sample_id": "img-876c02ed4cffebd0",
+    "score": 0.27036458253860474
+  },
+  {
+    "method": "baseline",
+    "rank": 14,
+    "sample_id": "img-3861b224c1ba9bc5",
+    "score": 0.27026963233947754
+  },
+  {
+    "method": "baseline",
+    "rank": 15,
+    "sample_id": "img-c4ccd7a20b45bb7d",
+    "score": 0.26965734362602234
+  },
+  {
+    "method": "baseline",
+    "rank": 16,
+    "sample_id": "img-e9e3ee294e0bc217",
+    "score": 0.26946964859962463
+  },
+  {
+    "method": "baseline",
+    "rank": 17,
+    "sample_id": "img-b2d2ffd111350469",
+    "score": 0.26887819170951843
+  },
+  {
+    "method": "baseline",
+    "rank": 18,
+    "sample_id": "img-d9e8f2f95b4156b6",
+    "score": 0.2687549293041229
+  },
+  {
+    "method": "baseline",
+    "rank": 19,
+    "sample_id": "img-3dae62a78a8546a6",
+    "score": 0.26856303215026855
+  },
+  {
+    "method": "baseline",
+    "rank": 20,
+    "sample_id": "img-b25fd2e1561f8291",
+    "score": 0.26758459210395813
+  },
+  {
+    "method": "proposed",
+    "rank": 1,
+    "sample_id": "img-af4c47791e415a6b",
+    "score": 0.007192835211753845
+  },
+  {
+    "method": "proposed",
+    "rank": 2,
+    "sample_id": "img-6543d5ce6f8fd1c6",
+    "score": 0.006135031580924988
+  },
+  {
+    "method": "proposed",
+    "rank": 3,
+    "sample_id": "img-45c1546771b7daaf",
+    "score": 0.005759924650192261
+  },
+  {
+    "method": "proposed",
+    "rank": 4,
+    "sample_id": "img-466644b555719c48",
+    "score": 0.0055634379386901855
+  },
+  {
+    "method": "proposed",
+    "rank": 5,
+    "sample_id": "img-2f6aeb3241ac0828",
+    "score": 0.0033575594425201416
+  },
+  {
+    "method": "proposed",
+    "rank": 6,
+    "sample_id": "img-3b68a7a642b6d89c",
+    "score": 0.0024310648441314697
+  },
+  {
+    "method": "proposed",
+    "rank": 7,
+    "sample_id": "img-0af102b9828d7e8f",
+    "score": 0.0005410462617874146
+  },
+  {
+    "method": "proposed",
+    "rank": 8,
+    "sample_id": "img-a061c4cbd159cbe0",
+    "score": 0.00024174153804779053
+  },
+  {
+    "method": "proposed",
+    "rank": 9,
+    "sample_id": "img-3fe87c5ef2f24b2a",
+    "score": -0.00046981871128082275
+  },
+  {
+    "method": "proposed",
+    "rank": 10,
+    "sample_id": "img-2fa2d6b7d502187b",
+    "score": -0.0008452832698822021
+  },
+  {
+    "method": "proposed",
+    "rank": 11,
+    "sample_id": "img-9d0e49c6d612d3bc",
+    "score": -0.0009870827198028564
+  },
+  {
+    "method": "proposed",
+    "rank": 12,
+    "sample_id": "img-e27641bc14b793bf",
+    "score": -0.0012592226266860962
+  },
+  {
+    "method": "proposed",
+    "rank": 13,
+    "sample_id": "img-08d1ce2cd0e07479",
+    "score": -0.0016155242919921875
+  },
+  {
+    "method": "proposed",
+    "rank": 14,
+    "sample_id": "img-8a4432e964b70d8d",
+    "score": -0.002520829439163208
+  },
+  {
+    "method": "proposed",
+    "rank": 15,
+    "sample_id": "img-65c6da9190d902cd",
+    "score": -0.0026113390922546387
+  },
+  {
+    "method": "proposed",
+    "rank": 16,
+    "sample_id": "img-1bffce57dfe74e93",
+    "score": -0.0027003437280654907
+  },
+  {
+    "method": "proposed",
+    "rank": 17,
+    "sample_id": "img-4f3b80cf3703e330",
+    "score": -0.002763807773590088
+  },
+  {
+    "method": "proposed",
+    "rank": 18,
+    "sample_id": "img-cbd2bc7e50f45fa0",
+    "score": -0.0038826316595077515
+  },
+  {
+    "method": "proposed",
+    "rank": 19,
+    "sample_id": "img-d80b90069ed9dcd8",
+    "score": -0.00419992208480835
+  },
+  {
+    "method": "proposed",
+    "rank": 20,
+    "sample_id": "img-f58d4056c742d6e0",
+    "score": -0.00423353910446167
+  }
+]

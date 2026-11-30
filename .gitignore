@@ -1,0 +1,7 @@
+data/
+.drive-*
+__pycache__/
+.cache/
+.venv/
+*.pyc
+outputs/private/

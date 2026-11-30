@@ -1,0 +1,22 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "NHOM-KHOI-VINH",
+  "track": "B",
+  "status": "partial",
+  "protocol": {
+    "pool": "drive4-dedup-2026-11-30",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "CLIP với mô tả ngắn: a pedestrian in a street",
+      "seed": 16
+    },
+    "proposed": {
+      "name": "CLIP trung bình ba mô tả mục tiêu trừ điểm đối lập lớn nhất",
+      "seed": 16
+    },
+    "split_rule": "Loại bản sao pixel; giữ riêng 32 ảnh khảo sát và mọi bản sao của chúng; thêm dev bằng SHA256 mod 10. Chốt pool trước truy xuất; không điều chỉnh prompt theo top-K. Chưa bảo đảm tách hoàn toàn theo chuyến/video vì thiếu ID nguồn.",
+    "verification_rule": "Đúng khi nhìn rõ ít nhất một người thật đang đi bộ hoặc đứng trên mặt đất trong cảnh đường phố. Người chỉ xuất hiện trên xe, biển quảng cáo, phản chiếu hoặc ảnh quá mơ hồ để xác nhận không đủ điều kiện. Không suy ra chuyển động từ ảnh tĩnh.",
+    "k": 20,
+    "scenario": "Ảnh đường phố có ít nhất một người thật đi bộ hoặc đứng trên mặt đất, bao gồm vỉa hè; loại trừ người đang ngồi trên xe."
+  }
+}
