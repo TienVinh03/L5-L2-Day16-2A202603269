@@ -15,7 +15,13 @@ def read_csv(path):
 def main():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     metadata = json.loads((ROOT / "evidence/run_metadata.json").read_text())
-    if hashlib.sha256((ROOT / "config.json").read_bytes()).hexdigest() != metadata["config_sha256"]:
+    config_bytes = (ROOT / "config.json").read_bytes()
+    # Git can convert line endings while preserving the recorded configuration.
+    config_hashes = {
+        hashlib.sha256(config_bytes).hexdigest(),
+        hashlib.sha256(config_bytes.replace(b"\r\n", b"\n")).hexdigest(),
+    }
+    if metadata["config_sha256"] not in config_hashes:
         raise ValueError("Config changed after retrieval")
     manifest = read_csv(ROOT / "data_manifest.csv")
     by_id = {r["sample_id"]:r for r in manifest}
@@ -67,7 +73,7 @@ def main():
     # No team ID or student demo/contribution is invented by this script.
     if not complete:
         submission['status']='partial'
-    # Leave partial until the team has reviewed labels and recorded its actual demo.
+    # Preserve the submission status set after reviewing the assignment requirements.
     (ROOT/'submission.json').write_text(json.dumps(submission,ensure_ascii=False,indent=2),encoding='utf-8')
     lines=['# Kết quả thực nghiệm','', '| Phương pháp | Đúng / đã kiểm / K | Precision@K | Nhóm cảnh ước lượng | Cảnh chưa rõ |',
            '|---|---:|---:|---:|---:|']
@@ -80,7 +86,7 @@ def main():
               'Người kiểm và ghi chú xác minh được ghi ở cột reviewer trong evidence/review.csv.',
               'Không dùng điểm CLIP làm nhãn đúng/sai. Không suy ra độ hiếm của toàn kho từ top-K.']
     (ROOT/'RESULTS.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    print(json.dumps(result,ensure_ascii=False,indent=2))
+    print(json.dumps(result,ensure_ascii=True,indent=2))
 
 
 if __name__=='__main__':

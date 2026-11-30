@@ -66,6 +66,25 @@ class EvaluateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Config changed'):
             self.run_eval()
 
+    def test_line_endings_do_not_change_configuration(self):
+        config = self.root / 'config.json'
+        lf_bytes = b'{\n  "k": 2\n}\n'
+        self.put('evidence/run_metadata.json', {
+            'config_sha256': hashlib.sha256(lf_bytes).hexdigest()
+        })
+        config.write_bytes(lf_bytes.replace(b'\n', b'\r\n'))
+        result = self.run_eval()
+        self.assertEqual(result['methods'][0]['precision_at_k'], 0.5)
+
+    def test_console_supports_vietnamese_reviewers_with_ascii_encoding(self):
+        self.labels[0]['reviewer'] = 'Lê Văn Khởi'
+        self.csv('evidence/review.csv', self.labels)
+        console = io.TextIOWrapper(io.BytesIO(), encoding='ascii')
+        with contextlib.redirect_stdout(console):
+            ev.main()
+        result = json.loads((self.root / 'evidence/metrics.json').read_text(encoding='utf-8'))
+        self.assertIn('Lê Văn Khởi', result['reviewers'])
+
     def test_duplicate_reviews_rejected(self):
         self.csv('evidence/review.csv',self.labels+[self.labels[0]])
         with self.assertRaisesRegex(ValueError,'Duplicate review'):

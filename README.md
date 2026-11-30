@@ -6,7 +6,9 @@ Mã nội bộ: `NHOM-KHOI-VINH` (đổi nếu lớp đã cấp mã nhóm khác)
 
 **Câu hỏi:** Với cùng ngân sách kiểm 20 ảnh, mô tả chi tiết kết hợp mô tả đối lập có tìm đúng ảnh có người đi bộ tốt hơn một mô tả ngắn không?
 
-Kết quả thực chạy ở [RESULTS.md](RESULTS.md). Cấu hình ở [config.json](config.json); bài nộp ở [submission.json](submission.json).
+Báo cáo đề B được viết trong README này, gồm vấn đề, dữ liệu, phương pháp, kết quả, phân tích lỗi và đóng góp. Kết quả chi tiết ở [RESULTS.md](RESULTS.md), phân tích ca sai ở [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md), cấu hình ở [config.json](config.json) và thông tin nộp ở [submission.json](submission.json).
+
+Slide thuyết trình có ảnh và ghi chú lời nói tại [slides_day16_B.html](slides_day16_B.html). Tải file HTML về, mở bằng Chrome hoặc Edge, dùng phím trái/phải chuyển trang và N xem ghi chú.
 
 ## Vấn đề và nghiên cứu
 
@@ -72,9 +74,18 @@ Kiểm `evidence/review.csv` bằng bảng ảnh trong `outputs/private/`; mở 
 python scripts/evaluate.py
 ```
 
-Kiểm tra mã: `python -m unittest discover -s tests -v` (4 kiểm tra: mẫu số, nhãn dùng chung, cấu hình bị đổi và nhãn trùng). Đã kiểm thêm loại trùng pixel, loại ảnh khảo sát khỏi pool, đủ 40 dòng chọn và các link minh chứng.
+Kiểm tra mã: `python -m unittest discover -s tests -v` (6 kiểm tra gồm mẫu số, nhãn dùng chung, cấu hình bị đổi, nhãn trùng, LF/CRLF và tên tiếng Việt trên console Windows). Đã kiểm thêm loại trùng pixel, loại ảnh khảo sát khỏi pool, đủ 40 dòng chọn và các link minh chứng.
 
 Có thể mở [day16_B.ipynb](day16_B.ipynb) từ gốc repo và chạy theo thứ tự. Notebook điều phối các script; không có output giả.
+
+Để lấy đúng snapshot đã nộp từ manifest, chạy lệnh dưới đây sau khi chuẩn bị môi trường. Script kiểm SHA256 của bytes, mã pixel và hash pool rồi tạo `data/samples.json`. Có thể thêm `--cache-dir` trỏ tới thư mục ảnh có sẵn để tái dùng file trùng checksum.
+
+```powershell
+python scripts/restore_snapshot.py
+```
+
+Lệnh `prepare_data.py` phía trên dùng để liệt kê nguồn Drive hiện hành. Với bài đã khóa kết quả, dùng `restore_snapshot.py` để lấy đúng các ID và cách chia dev/pool trong manifest.
+
 
 **Demo ngắn:** xem bảng ảnh và chạy evaluate.py để tạo lại P@20 từ nhãn. Truy xuất lại cần ảnh gốc. Script bảo vệ danh sách đã khóa nếu thứ hạng thay đổi. Drive có thể thay đổi; đối chiếu manifest và checksum trước khi so với snapshot cũ.
 
@@ -215,11 +226,9 @@ Nhãn bên dưới là nhãn Codex ban đầu để tham khảo; đừng chỉ c
 
 ### 3. Tạo lại kết quả từ nhãn đã kiểm
 
-Bản repo đã nằm trên máy tại `C:/Users/vinht/OneDrive/Documents/ChatGPT/LapDay16-2A202603269`.
-Mở PowerShell và chạy:
+Mở PowerShell trong thư mục repo rồi chạy:
 
 ```powershell
-Set-Location 'C:/Users/vinht/OneDrive/Documents/ChatGPT/LapDay16-2A202603269'
 python scripts/evaluate.py
 ```
 
@@ -227,19 +236,13 @@ Không cần tải lại ảnh hoặc chạy lại CLIP cho bước này. Script
 metrics.json và RESULTS.md từ cùng danh sách đã khóa. Kiểm xem mỗi cách có checked=20.
 Nếu còn ô verified trống, hoàn tất kiểm trước khi công bố P@20.
 Nếu nhãn thay đổi, cập nhật số liệu và các ví dụ liên quan trong ERROR_ANALYSIS.md;
-không giữ diễn giải 65%/40% cũ nếu kết quả mới khác.
+đối chiếu lại diễn giải 60%/40% hiện tại nếu kết quả mới khác.
 
-### 4. Bổ sung đóng góp thật
+### 4. Đóng góp đã ghi nhận
 
-Sau khi hoàn thành, thay nội dung cột Đóng góp thực tế bên dưới, ví dụ theo cấu trúc:
+CSV hiện ghi Vinh xác nhận ảnh 1–19 và Khởi xác nhận ảnh 20–39. Chi tiết ở bảng Đóng góp thực tế cuối báo cáo và evidence/team_review_import.json. Các công việc tiếp theo được bổ sung theo thực tế.
 
-> Kiểm ảnh số … đến …; trao đổi/giải quyết các ca …; kiểm tra …; trình bày phần … trong demo.
-
-Chỉ ghi việc đã làm. Nếu dùng cách chia ở bước 1 thì sau khi thực hiện có thể ghi
-Vinh rà soát ảnh 1–19 và chạy lại đánh giá, Khởi rà soát ảnh 20–39. Nếu phân công khác,
-ghi theo thực tế. Giữ phần ghi nhận công cụ Codex.
-
-### 5. Demo 3–5 phút
+### 5. Kịch bản trình bày khi được chọn demo
 
 1. **30 giây:** nêu tình huống và tiêu chí true/false, giới thiệu hai phương pháp.
 2. **1 phút:** mở một ảnh đúng, một ảnh nhầm người đi xe và một ảnh khó; giải thích nhãn.
@@ -251,20 +254,17 @@ ghi theo thực tế. Giữ phần ghi nhận công cụ Codex.
 
 Khởi có thể trình bày tiêu chí và các ca ảnh, Vinh chạy lệnh và giải thích kết quả;
 đây chỉ là phân công gợi ý. Quay màn hình hoặc lưu ảnh chụp nếu lớp yêu cầu minh chứng.
-Sau demo, ghi tại mục Demo và đóng góp: ngày/giờ thực hiện, ai làm phần nào, lệnh chạy,
-ảnh đã giải thích và link/tệp minh chứng nếu có. Không tự ghi đã demo trước khi làm.
+Theo thông tin Khởi cung cấp ngày 2026-11-30, lớp chỉ chọn một số nhóm trình bày do giới hạn thời gian. Kịch bản này và slide được chuẩn bị để dùng nếu nhóm được chọn. Nếu có trình bày thực tế, bổ sung ngày, người trình bày và bằng chứng theo yêu cầu lớp.
 
-Khi đã kiểm đủ nhãn, cập nhật đóng góp/demo, kiểm lại quyền và các mục báo cáo,
-đổi `status` trong submission.json từ `partial` sang `completed`. Giữ schema và track B.
-Đẩy các tệp đã sửa lên repo; không đưa thư mục data chứa ảnh gốc lên Git.
+Phần thực nghiệm, kiểm ảnh và báo cáo đã hoàn thành, submission.json ghi `completed`. Thông tin nộp link theo thông báo của Lab Coach được thực hiện ở kênh lớp.
 
 ## Demo và đóng góp
 
 | Thành viên | MSV | Đóng góp thực tế |
 |---|---|---|
-| Lê Văn Khởi | 2A202603290 | CSV xuất ghi tên người kiểm cho ảnh 20–39 (20 ảnh); phần trình bày demo chưa ghi nhận |
+| Lê Văn Khởi | 2A202603290 | CSV xuất ghi tên người kiểm cho ảnh 20–39 (20 ảnh); chuẩn bị slide và kiểm tra bản chạy trên máy qua hỗ trợ Codex |
 | Vũ Tiến Vinh | 2A202603269 | Tạo repo, cung cấp dữ liệu và thông tin nhóm; CSV xuất ghi tên người kiểm cho ảnh 1–19 (19 ảnh); đã cung cấp CSV để cập nhật kết quả |
 
 Codex hỗ trợ chuẩn bị pipeline, tải/kiểm dữ liệu, chạy mô hình, kiểm ảnh bằng khả năng nhìn ảnh và viết báo cáo. Không coi đó là xác minh độc lập của thành viên nhóm.
 
-Demo của nhóm: **chưa ghi nhận**. Đã nhập đủ 39 nhãn từ CSV xuất. Bước tiếp theo: nhóm chạy evaluate.py và giải thích một ca sai trong demo. `submission.json` giữ `partial` tới khi nhóm hoàn thiện phần việc và demo thực tế; không tự ghi đã demo.
+Đã nhập đủ 39 nhãn từ CSV xuất và tính lại kết quả 12/20, 8/20. Đã chuẩn bị slide HTML cùng kịch bản giải thích một ca đúng, một ca sai và chạy lại evaluate.py. Theo thông tin Khởi cung cấp, demo tại lớp áp dụng cho một số nhóm được chọn do giới hạn thời gian. Báo cáo hiện chưa ghi nhận buổi demo của nhóm.

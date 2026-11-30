@@ -2,7 +2,7 @@
   "schema": "day16-codex-v1",
   "group_id": "NHOM-KHOI-VINH",
   "track": "B",
-  "status": "partial",
+  "status": "completed",
   "protocol": {
     "pool": "drive3-dedup-2026-11-30",
     "evaluation_unit": "image",

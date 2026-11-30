@@ -25,3 +25,7 @@ Nhãn Codex ban đầu giữ ở codex_initial_review.csv; nhãn hiện tại �
 Sau cập nhật: baseline 12/20, proposed 8/20, chênh lệch −20 điểm phần trăm.
 Không đổi danh sách top-K, mô hình, prompt hoặc nhóm cảnh. Demo thực tế chưa ghi nhận.
 Checksum file CSV và chi tiết thay đổi ở team_review_import.json.
+
+## Trạng thái bàn giao
+
+Khởi xác nhận ngày 2026-11-30 rằng lớp chọn một số nhóm demo do giới hạn thời gian. Nhóm đã chuẩn bị slide và kịch bản trình bày, phần thực nghiệm và báo cáo được chốt completed. Chưa ghi nhận buổi demo thực tế của nhóm.

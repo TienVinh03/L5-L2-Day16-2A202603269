@@ -49,7 +49,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch-size", type=int, default=32)
     args = ap.parse_args()
-    config_bytes = (ROOT / "config.json").read_bytes()
+    config_bytes = (ROOT / "config.json").read_bytes().replace(b"\r\n", b"\n")
     cfg = json.loads(config_bytes)
     samples = json.loads((ROOT / "data/samples.json").read_text(encoding="utf-8"))
     pool = sorted([r for r in samples if r["role"] == "pool"], key=lambda r:r["sample_id"])
