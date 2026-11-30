@@ -110,6 +110,17 @@ Nếu thử prompt mới, dùng dev và tạo thí nghiệm mới, giữ nguyên
 
 ## Hướng dẫn rà soát nhãn và demo thực tế
 
+**Cách trực quan:** tải [review_day16_B.html](review_day16_B.html) bằng nút Download raw file của GitHub, rồi mở bằng Chrome/Edge. File chứa sẵn 39 ảnh, chạy ngoại tuyến, không cần Python hay đăng nhập để nhận xét.
+
+1. Chọn ảnh và người kiểm, chọn Đạt/Không đạt, ghi lý do; bấm **Xác nhận & ảnh tiếp**.
+2. Bấm **Lưu bản dự phòng** để giữ tiến độ thành file JSON. **Mở bản dự phòng** để tiếp tục trên trình duyệt/máy khác; thao tác này thay tiến độ hiện tại, không tự gộp hai người.
+3. Bấm **Xuất review.csv**. Chép CSV tải về vào `evidence/review.csv`, rồi chạy `python scripts/evaluate.py`.
+
+Tiến độ chỉ lưu trong trình duyệt hiện tại khi được hỗ trợ; nên tải bản dự phòng sau mỗi buổi. Ảnh chưa xác nhận có verified để trống khi xuất CSV. Công cụ không tự sửa repo/GitHub. Không có nhãn người dùng nào được gán sẵn; phần nhãn Codex được ẩn để tham khảo riêng.
+
+Tạo lại HTML sau khi có ảnh gốc: `python scripts/build_reviewer.py`. Kiểm logic giao diện: `node tests/test_reviewer.cjs`.
+
+
 ### 1. Phân công đề xuất, chưa phải đóng góp đã thực hiện
 
 - Khởi kiểm các ảnh số 1–20 trong bảng dưới; Vinh kiểm các ảnh số 21–39.
