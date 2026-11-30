@@ -5,8 +5,8 @@
       "method": "baseline",
       "k": 20,
       "checked": 20,
-      "correct": 13,
-      "precision_at_k": 0.65,
+      "correct": 12,
+      "precision_at_k": 0.6,
       "scene_groups_estimated": 20,
       "unknown_scene_count": 0
     },
@@ -20,10 +20,11 @@
       "unknown_scene_count": 0
     }
   ],
-  "difference_percentage_points": -25.0,
+  "difference_percentage_points": -20.0,
   "scene_basis": "visual estimates among selected images; source scene IDs unavailable",
   "reviewers": [
-    "Codex visual inspection; team review pending"
+    "Lê Văn Khởi",
+    "Vũ Tiến Vinh"
   ],
   "reviewer_type": "See reviewer field in evidence/review.csv"
 }

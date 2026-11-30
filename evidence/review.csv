@@ -1,40 +1,40 @@
-﻿sample_id,verified,reason,scene_id,reviewer
-img-3861b224c1ba9bc5,false,Người phía trước chủ yếu ngồi trên xe; các bóng người xa bên phải không đủ rõ để xác nhận đứng hoặc đi bộ trên mặt đất.,scene-est-001,Codex visual inspection; team review pending
-img-1bffce57dfe74e93,false,"Các hình người đứng trước cửa hàng là ma-nơ-canh; người trong quán đang ngồi, không xác nhận người đi bộ hoặc đứng trên mặt đất.",scene-est-002,Codex visual inspection; team review pending
-img-b25fd2e1561f8291,false,Có ô tô và người đi xe máy; không thấy rõ người đi bộ hoặc đứng trên mặt đất.,scene-est-003,Codex visual inspection; team review pending
-img-876c02ed4cffebd0,true,"Có người áo sáng đứng trên vỉa hè bên phải, cạnh các xe máy đỗ.",scene-est-004,Codex visual inspection; team review pending
-img-f58d4056c742d6e0,false,"Đường dốc/cầu có ô tô, không thấy người đi bộ hoặc đứng trên mặt đất.",scene-est-005,Codex visual inspection; team review pending
-img-86f6b66133e1082b,true,Người áo đỏ đang ở trên vạch qua đường giữa ảnh; còn có người trên vỉa hè.,scene-est-006,Codex visual inspection; team review pending
-img-3fe87c5ef2f24b2a,true,"Nhiều người đứng trên vỉa hè trước sảnh tòa nhà, nhìn được chân chạm đất.",scene-est-007,Codex visual inspection; team review pending
-img-3b68a7a642b6d89c,true,"Người áo xám đứng hoặc đi trên vỉa hè bên phải, phía trước các cửa hàng đóng cửa.",scene-est-008,Codex visual inspection; team review pending
-img-3dae62a78a8546a6,true,"Người nhỏ mặc đồ tối đang đi trên mặt đường phía xa, bên trái gốc cây giữa ảnh; đã phóng vùng ảnh để kiểm.",scene-est-009,Codex visual inspection; team review pending
-img-0aaefa4f8439e0a6,true,"Người phía xa bên trái đang băng qua phần đường cạnh dải phân cách, tách khỏi người trên xe máy.",scene-est-010,Codex visual inspection; team review pending
-img-af4c47791e415a6b,false,Cảnh mưa có người ngồi trên xe máy; không thấy người đi bộ rõ ràng.,scene-est-011,Codex visual inspection; team review pending
-img-e27641bc14b793bf,true,"Nhóm người đứng cạnh xe khách ở mé trái, nhìn thấy chân trên mặt đường.",scene-est-012,Codex visual inspection; team review pending
-img-e9e3ee294e0bc217,true,"Người áo sáng đứng hoặc đi trên vỉa hè bên phải, phía sau gần xe máy đỗ.",scene-est-013,Codex visual inspection; team review pending
-img-d9e8f2f95b4156b6,false,Người trên xe máy ở tiền cảnh; vùng quán phía trái không đủ rõ để xác nhận người đang đi bộ hoặc đứng.,scene-est-014,Codex visual inspection; team review pending
-img-3726bbf300ac92e0,true,Một người mặc đồ tối đang băng qua đường phía trước ô tô.,scene-est-015,Codex visual inspection; team review pending
-img-9d0e49c6d612d3bc,false,Cảnh giao lộ ban đêm chủ yếu người ngồi trên xe; không xác nhận được người đi bộ.,scene-est-016,Codex visual inspection; team review pending
-img-08d1ce2cd0e07479,false,Vỉa hè trước cửa hàng đóng cửa không thấy người đi bộ hoặc đứng rõ ràng.,scene-est-017,Codex visual inspection; team review pending
-img-5aeb509ea75e2c9f,true,Người bên phải đang đứng sau hoặc đẩy xe hàng trên mặt đường cạnh lề.,scene-est-018,Codex visual inspection; team review pending
-img-cbd2bc7e50f45fa0,true,"Người lao động mặc đồ xanh đứng trên vỉa hè ở mé trái, cạnh xe máy.",scene-est-019,Codex visual inspection; team review pending
-img-fa915641d70d2712,false,Các người nhìn rõ đều ngồi trên xe máy; không thấy người đi bộ rõ ràng.,scene-est-020,Codex visual inspection; team review pending
-img-6543d5ce6f8fd1c6,false,"Người tiền cảnh ngồi trên xe máy; những người trong quán ngồi tại bàn, không đáp ứng điều kiện đi bộ hoặc đứng.",scene-est-021,Codex visual inspection; team review pending
-img-2f6aeb3241ac0828,false,"Mặt tiền cửa hàng và xe đỗ, không thấy người đi bộ hoặc đứng rõ; hình người ở cửa kính là ảnh quảng cáo.",scene-est-022,Codex visual inspection; team review pending
-img-157ff9428c64ee20,false,Các người nhìn rõ đều đi xe máy phía đối diện nhà thờ; không xác nhận người đi bộ trong ảnh nhỏ.,scene-est-023,Codex visual inspection; team review pending
-img-4f3b80cf3703e330,false,Xe tải/xe khách và hàng rào công trình; không thấy người đi bộ hoặc đứng rõ.,scene-est-024,Codex visual inspection; team review pending
-img-887aae91a1be6fe4,false,Xe máy đỗ và bó hàng màu tím có thể gây nhầm hình người; các người dưới mái hiên không đủ rõ tư thế đứng/đi bộ.,scene-est-025,Codex visual inspection; team review pending
-img-45c1546771b7daaf,true,"Hai người đứng hoặc đi trên mặt đường sát vỉa hè ở tiền cảnh, cạnh ô tô trắng.",scene-est-026,Codex visual inspection; team review pending
-img-0af102b9828d7e8f,true,Có nhóm người đứng hoặc đi bộ trước cửa quán sáng đèn ở phía đối diện.,scene-est-027,Codex visual inspection; team review pending
-img-996368a0ba3c07f9,true,Người mặc đồ trắng đứng trên vỉa hè tại góc giao lộ bên phải.,scene-est-028,Codex visual inspection; team review pending
-img-a061c4cbd159cbe0,false,Xe buýt và ô tô trong cảnh mưa; không thấy người đi bộ hoặc đứng rõ ràng.,scene-est-029,Codex visual inspection; team review pending
-img-c4ccd7a20b45bb7d,true,"Người mặc bộ đồ tối đi bộ trên vỉa hè bên phải, cạnh hàng xe máy.",scene-est-030,Codex visual inspection; team review pending
-img-466644b555719c48,false,"Cận cảnh cửa cuốn đóng và vỉa hè, không có người đi bộ hoặc đứng nhìn rõ.",scene-est-031,Codex visual inspection; team review pending
-img-c191c74345c37d40,true,Người mặc áo tối/quần xanh đứng hoặc đi trên vỉa hè bên phải ở giữa ảnh; đã xem ảnh gốc.,scene-est-032,Codex visual inspection; team review pending
-img-389e5da5dac690f3,false,Đường phố có người đi xe máy và xe đỗ; vùng vỉa hè tối không đủ bằng chứng về người đi bộ.,scene-est-033,Codex visual inspection; team review pending
-img-8a4432e964b70d8d,false,Ảnh ban đêm nhòe; không đủ bằng chứng phân biệt người đi bộ với người trên xe hoặc đồ vật.,scene-est-034,Codex visual inspection; team review pending
-img-710a2a2b86ca6c31,true,Người mặc váy/quần màu vàng đứng trên vỉa hè trước cửa hàng Co.op Food.,scene-est-035,Codex visual inspection; team review pending
-img-2fa2d6b7d502187b,false,Đèn xe chói và ảnh nhòe; các bóng phía cửa hàng không đủ rõ để xác nhận người đi bộ hoặc đứng.,scene-est-036,Codex visual inspection; team review pending
-img-b2d2ffd111350469,true,Người mặc đồ tối đang băng qua đường ở nửa trái phía trước xe.,scene-est-037,Codex visual inspection; team review pending
-img-d80b90069ed9dcd8,true,"Có người đứng cạnh xe tải xanh ở bên phải, hai chân trên mặt đất.",scene-est-038,Codex visual inspection; team review pending
-img-65c6da9190d902cd,true,Hai người đứng/đi trên vỉa hè ven biển bên phải; không ngồi trên xe.,scene-est-039,Codex visual inspection; team review pending
+﻿"sample_id","verified","reason","scene_id","reviewer"
+"img-3861b224c1ba9bc5","false","Người phía trước chủ yếu ngồi trên xe; các bóng người xa bên phải không đủ rõ để xác nhận đứng hoặc đi bộ trên mặt đất.","scene-est-001","Vũ Tiến Vinh"
+"img-1bffce57dfe74e93","false","Các hình người đứng trước cửa hàng là ma-nơ-canh; người trong quán đang ngồi, không xác nhận người đi bộ hoặc đứng trên mặt đất.","scene-est-002","Vũ Tiến Vinh"
+"img-b25fd2e1561f8291","false","Có ô tô và người đi xe máy; không thấy rõ người đi bộ hoặc đứng trên mặt đất.","scene-est-003","Vũ Tiến Vinh"
+"img-876c02ed4cffebd0","true","Có người áo sáng đứng trên vỉa hè bên phải, cạnh các xe máy đỗ.","scene-est-004","Vũ Tiến Vinh"
+"img-f58d4056c742d6e0","false","Đường dốc/cầu có ô tô, không thấy người đi bộ hoặc đứng trên mặt đất.","scene-est-005","Vũ Tiến Vinh"
+"img-86f6b66133e1082b","true","Người áo đỏ đang ở trên vạch qua đường giữa ảnh; còn có người trên vỉa hè.","scene-est-006","Vũ Tiến Vinh"
+"img-3fe87c5ef2f24b2a","true","Nhiều người đứng trên vỉa hè trước sảnh tòa nhà, nhìn được chân chạm đất.","scene-est-007","Vũ Tiến Vinh"
+"img-3b68a7a642b6d89c","true","Người áo xám đứng hoặc đi trên vỉa hè bên phải, phía trước các cửa hàng đóng cửa.","scene-est-008","Vũ Tiến Vinh"
+"img-3dae62a78a8546a6","false","Người kiểm xác nhận ảnh không đủ bằng chứng đáp ứng tiêu chí người thật đứng hoặc đi bộ trên mặt đất trong cảnh đường phố; lựa chọn khác nhãn Codex ban đầu.","scene-est-009","Vũ Tiến Vinh"
+"img-0aaefa4f8439e0a6","true","Người phía xa bên trái đang băng qua phần đường cạnh dải phân cách, tách khỏi người trên xe máy.","scene-est-010","Vũ Tiến Vinh"
+"img-af4c47791e415a6b","false","Cảnh mưa có người ngồi trên xe máy; không thấy người đi bộ rõ ràng.","scene-est-011","Vũ Tiến Vinh"
+"img-e27641bc14b793bf","true","Nhóm người đứng cạnh xe khách ở mé trái, nhìn thấy chân trên mặt đường.","scene-est-012","Vũ Tiến Vinh"
+"img-e9e3ee294e0bc217","true","Người áo sáng đứng hoặc đi trên vỉa hè bên phải, phía sau gần xe máy đỗ.","scene-est-013","Vũ Tiến Vinh"
+"img-d9e8f2f95b4156b6","false","Người trên xe máy ở tiền cảnh; vùng quán phía trái không đủ rõ để xác nhận người đang đi bộ hoặc đứng.","scene-est-014","Vũ Tiến Vinh"
+"img-3726bbf300ac92e0","true","Một người mặc đồ tối đang băng qua đường phía trước ô tô.","scene-est-015","Vũ Tiến Vinh"
+"img-9d0e49c6d612d3bc","false","Cảnh giao lộ ban đêm chủ yếu người ngồi trên xe; không xác nhận được người đi bộ.","scene-est-016","Vũ Tiến Vinh"
+"img-08d1ce2cd0e07479","false","Vỉa hè trước cửa hàng đóng cửa không thấy người đi bộ hoặc đứng rõ ràng.","scene-est-017","Vũ Tiến Vinh"
+"img-5aeb509ea75e2c9f","true","Người bên phải đang đứng sau hoặc đẩy xe hàng trên mặt đường cạnh lề.","scene-est-018","Vũ Tiến Vinh"
+"img-cbd2bc7e50f45fa0","true","Người lao động mặc đồ xanh đứng trên vỉa hè ở mé trái, cạnh xe máy.","scene-est-019","Vũ Tiến Vinh"
+"img-fa915641d70d2712","false","Các người nhìn rõ đều ngồi trên xe máy; không thấy người đi bộ rõ ràng.","scene-est-020","Lê Văn Khởi"
+"img-6543d5ce6f8fd1c6","false","Người tiền cảnh ngồi trên xe máy; những người trong quán ngồi tại bàn, không đáp ứng điều kiện đi bộ hoặc đứng.","scene-est-021","Lê Văn Khởi"
+"img-2f6aeb3241ac0828","false","Mặt tiền cửa hàng và xe đỗ, không thấy người đi bộ hoặc đứng rõ; hình người ở cửa kính là ảnh quảng cáo.","scene-est-022","Lê Văn Khởi"
+"img-157ff9428c64ee20","false","Các người nhìn rõ đều đi xe máy phía đối diện nhà thờ; không xác nhận người đi bộ trong ảnh nhỏ.","scene-est-023","Lê Văn Khởi"
+"img-4f3b80cf3703e330","false","Xe tải/xe khách và hàng rào công trình; không thấy người đi bộ hoặc đứng rõ.","scene-est-024","Lê Văn Khởi"
+"img-887aae91a1be6fe4","false","Xe máy đỗ và bó hàng màu tím có thể gây nhầm hình người; các người dưới mái hiên không đủ rõ tư thế đứng/đi bộ.","scene-est-025","Lê Văn Khởi"
+"img-45c1546771b7daaf","true","Hai người đứng hoặc đi trên mặt đường sát vỉa hè ở tiền cảnh, cạnh ô tô trắng.","scene-est-026","Lê Văn Khởi"
+"img-0af102b9828d7e8f","true","Có nhóm người đứng hoặc đi bộ trước cửa quán sáng đèn ở phía đối diện.","scene-est-027","Lê Văn Khởi"
+"img-996368a0ba3c07f9","true","Người mặc đồ trắng đứng trên vỉa hè tại góc giao lộ bên phải.","scene-est-028","Lê Văn Khởi"
+"img-a061c4cbd159cbe0","false","Xe buýt và ô tô trong cảnh mưa; không thấy người đi bộ hoặc đứng rõ ràng.","scene-est-029","Lê Văn Khởi"
+"img-c4ccd7a20b45bb7d","true","Người mặc bộ đồ tối đi bộ trên vỉa hè bên phải, cạnh hàng xe máy.","scene-est-030","Lê Văn Khởi"
+"img-466644b555719c48","false","Cận cảnh cửa cuốn đóng và vỉa hè, không có người đi bộ hoặc đứng nhìn rõ.","scene-est-031","Lê Văn Khởi"
+"img-c191c74345c37d40","true","Người mặc áo tối/quần xanh đứng hoặc đi trên vỉa hè bên phải ở giữa ảnh; đã xem ảnh gốc.","scene-est-032","Lê Văn Khởi"
+"img-389e5da5dac690f3","false","Đường phố có người đi xe máy và xe đỗ; vùng vỉa hè tối không đủ bằng chứng về người đi bộ.","scene-est-033","Lê Văn Khởi"
+"img-8a4432e964b70d8d","false","Ảnh ban đêm nhòe; không đủ bằng chứng phân biệt người đi bộ với người trên xe hoặc đồ vật.","scene-est-034","Lê Văn Khởi"
+"img-710a2a2b86ca6c31","true","Người mặc váy/quần màu vàng đứng trên vỉa hè trước cửa hàng Co.op Food.","scene-est-035","Lê Văn Khởi"
+"img-2fa2d6b7d502187b","false","Đèn xe chói và ảnh nhòe; các bóng phía cửa hàng không đủ rõ để xác nhận người đi bộ hoặc đứng.","scene-est-036","Lê Văn Khởi"
+"img-b2d2ffd111350469","true","Người mặc đồ tối đang băng qua đường ở nửa trái phía trước xe.","scene-est-037","Lê Văn Khởi"
+"img-d80b90069ed9dcd8","true","Có người đứng cạnh xe tải xanh ở bên phải, hai chân trên mặt đất.","scene-est-038","Lê Văn Khởi"
+"img-65c6da9190d902cd","true","Hai người đứng/đi trên vỉa hè ven biển bên phải; không ngồi trên xe.","scene-est-039","Lê Văn Khởi"

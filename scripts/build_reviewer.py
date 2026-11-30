@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    with (ROOT / 'evidence/review.csv').open(encoding='utf-8-sig', newline='') as f:
+    # Suggestions remain the initial AI review, even after importing team labels.
+    with (ROOT / 'evidence/codex_initial_review.csv').open(encoding='utf-8-sig', newline='') as f:
         reviews = list(csv.DictReader(f))
     samples = {r['sample_id']:r for r in json.loads((ROOT/'data/samples.json').read_text(encoding='utf-8'))}
     with (ROOT/'data_manifest.csv').open(encoding='utf-8-sig', newline='') as f:

@@ -66,7 +66,7 @@ python scripts/prepare_data.py
 python scripts/retrieve.py --batch-size 32
 ```
 
-Kiểm `evidence/review.csv` bằng bảng ảnh trong `outputs/private/`; mở ảnh gốc nếu chi tiết nhỏ. Nhãn đi kèm repo do Codex nhìn ảnh; nhóm học viên cần rà soát. Một ảnh có mặt trong cả hai danh sách dùng chung một nhãn. Chưa kiểm thì để trống, không coi là false.
+Kiểm `evidence/review.csv` bằng bảng ảnh trong `outputs/private/`; mở ảnh gốc nếu chi tiết nhỏ. Nhãn hiện tại lấy từ CSV người dùng xuất sau xác nhận trong HTML ngày 2026-11-30. Đề xuất Codex ban đầu được giữ riêng ở evidence/codex_initial_review.csv. Một ảnh có mặt trong cả hai danh sách dùng chung một nhãn. Chưa kiểm thì để trống, không coi là false.
 
 ```bash
 python scripts/evaluate.py
@@ -80,10 +80,12 @@ Có thể mở [day16_B.ipynb](day16_B.ipynb) từ gốc repo và chạy theo th
 
 ## Đối chứng và kết quả
 
+**Sau khi nhập CSV xác nhận của người dùng ngày 2026-11-30:** baseline **12/20 (60%)**, proposed **8/20 (40%)**, chênh lệch **−20 điểm phần trăm**. Có một nhãn đổi từ true sang false: `img-3dae62a78a8546a6` (ảnh 9 trong công cụ, baseline hạng 19). Xem [biên nhận nhập CSV](evidence/team_review_import.json).
+
 - Cùng pool, cùng CLIP ViT-B/32, cùng K=20 và cùng quy tắc xác minh.
 - Chuẩn hóa L2; tính cosine; điểm bằng nhau sắp theo sample_id. Seed 16 và checkpoint cố định.
 - Khóa top-K trong [topk_locked.json](evidence/topk_locked.json) trước khi gán nhãn.
-- Trộn thứ tự ảnh cần kiểm theo hash; bảng kiểm riêng không hiển thị tên phương pháp. Người kiểm là Codex, không phải hai người gán nhãn độc lập.
+- Trộn thứ tự ảnh cần kiểm theo hash; bảng kiểm riêng không hiển thị tên phương pháp. Đề xuất ban đầu do Codex; nhãn hiện tại lấy từ file CSV người dùng xuất sau xác nhận. Tên người kiểm được điền sẵn theo phân công và lý do có thể dùng gợi ý; không coi đây là hai lượt gán nhãn độc lập.
 - **Precision@20 = số ảnh đúng trong top 20 / 20**. Chưa kiểm đủ K thì chưa báo P@K.
 
 Xem [bảng kết quả](RESULTS.md), [số liệu](evidence/metrics.json), [danh sách nộp](evidence/selected.csv), [lý do xác minh](evidence/review.csv), [điểm xếp hạng](evidence/ranking.csv).
@@ -260,9 +262,9 @@ Khi đã kiểm đủ nhãn, cập nhật đóng góp/demo, kiểm lại quyền
 
 | Thành viên | MSV | Đóng góp thực tế |
 |---|---|---|
-| Lê Văn Khởi | 2A202603290 | Nhóm bổ sung sau khi thực hiện |
-| Vũ Tiến Vinh | 2A202603269 | Tạo repo, cung cấp link dữ liệu và thông tin nhóm; bổ sung phần triển khai/kiểm nhãn sau khi thực hiện |
+| Lê Văn Khởi | 2A202603290 | CSV xuất ghi tên người kiểm cho ảnh 20–39 (20 ảnh); phần trình bày demo chưa ghi nhận |
+| Vũ Tiến Vinh | 2A202603269 | Tạo repo, cung cấp dữ liệu và thông tin nhóm; CSV xuất ghi tên người kiểm cho ảnh 1–19 (19 ảnh); đã cung cấp CSV để cập nhật kết quả |
 
 Codex hỗ trợ chuẩn bị pipeline, tải/kiểm dữ liệu, chạy mô hình, kiểm ảnh bằng khả năng nhìn ảnh và viết báo cáo. Không coi đó là xác minh độc lập của thành viên nhóm.
 
-Demo của nhóm: **chưa ghi nhận**. Gợi ý chạy evaluate.py và giải thích một ca sai sau khi rà soát nhãn. `submission.json` giữ `partial` tới khi nhóm hoàn thiện phần việc và demo thực tế; không tự ghi đã demo.
+Demo của nhóm: **chưa ghi nhận**. Đã nhập đủ 39 nhãn từ CSV xuất. Bước tiếp theo: nhóm chạy evaluate.py và giải thích một ca sai trong demo. `submission.json` giữ `partial` tới khi nhóm hoàn thiện phần việc và demo thực tế; không tự ghi đã demo.

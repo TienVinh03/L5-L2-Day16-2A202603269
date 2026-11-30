@@ -17,7 +17,7 @@ baseline,15,img-c4ccd7a20b45bb7d,true,evidence/review.csv; evidence/examples/bas
 baseline,16,img-e9e3ee294e0bc217,true,evidence/review.csv; evidence/examples/baseline-02.jpg
 baseline,17,img-b2d2ffd111350469,true,evidence/review.csv; evidence/examples/baseline-03.jpg
 baseline,18,img-d9e8f2f95b4156b6,false,evidence/review.csv; evidence/examples/baseline-03.jpg
-baseline,19,img-3dae62a78a8546a6,true,evidence/review.csv; evidence/examples/baseline-03.jpg
+baseline,19,img-3dae62a78a8546a6,false,evidence/review.csv; evidence/examples/baseline-03.jpg
 baseline,20,img-b25fd2e1561f8291,false,evidence/review.csv; evidence/examples/baseline-03.jpg
 proposed,1,img-af4c47791e415a6b,false,evidence/review.csv; evidence/examples/proposed-01.jpg
 proposed,2,img-6543d5ce6f8fd1c6,false,evidence/review.csv; evidence/examples/proposed-01.jpg

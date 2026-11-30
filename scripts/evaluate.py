@@ -56,7 +56,7 @@ def main():
         w=csv.DictWriter(f,fieldnames=['method','rank','sample_id','verified','reference'])
         w.writeheader();w.writerows(selected)
     complete = all(r['checked']==cfg['k'] for r in summary)
-    delta = 100*(summary[1]['precision_at_k']-summary[0]['precision_at_k']) if complete else None
+    delta = round(100*(summary[1]['precision_at_k']-summary[0]['precision_at_k']),10) if complete else None
     result = dict(status='completed' if complete else 'partial',methods=summary,
                   difference_percentage_points=delta,
                   scene_basis='visual estimates among selected images; source scene IDs unavailable',

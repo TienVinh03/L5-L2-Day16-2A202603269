@@ -2,10 +2,16 @@
 
 ## Kết quả
 
-Trên cùng 817 ảnh, K=20: baseline đúng **13/20 (65%)**, proposed đúng **8/20 (40%)**.
-Chênh lệch proposed − baseline **−25 điểm phần trăm**. Hai danh sách có một ảnh chung;
-39 ảnh khác nhau được kiểm. Đây là kết quả kiểm bằng khả năng nhìn ảnh của Codex,
-chưa phải nhãn đã được hai thành viên độc lập xác nhận.
+Trên cùng 817 ảnh, K=20: baseline đúng **12/20 (60%)**, proposed đúng **8/20 (40%)**.
+Chênh lệch proposed − baseline **−20 điểm phần trăm**. Hai danh sách có một ảnh chung;
+39 ảnh khác nhau đã có nhãn trong CSV người dùng xuất sau xác nhận trên HTML.
+CSV ghi Vũ Tiến Vinh cho 19 ảnh và Lê Văn Khởi cho 20 ảnh; tên được điền sẵn theo
+phân công, lý do có thể dùng đề xuất Codex. Đây không phải hai lượt gán nhãn độc lập.
+
+So với đề xuất Codex ban đầu (baseline 13/20), ảnh `img-3dae62a78a8546a6`
+được đổi từ true sang false vì người kiểm ghi chưa đủ bằng chứng. Ảnh này ở baseline
+hạng 19, không thuộc proposed top 20. Giữ nguyên lựa chọn của người dùng; không sửa
+prompt hay top-K. Bản nhãn ban đầu lưu tại evidence/codex_initial_review.csv.
 
 Giả thuyết cách cải tiến tốt hơn **không được ủng hộ trong lần chạy này**. Không sửa
 prompt sau khi xem top-K để làm đẹp số liệu. Không báo ý nghĩa thống kê từ mẫu nhỏ này.
@@ -33,7 +39,7 @@ chưa phải một kết luận nhân quả đã được kiểm bằng ablation
 Một ảnh vừa có người đi bộ vừa có người đi xe máy cũng có thể bị trừ điểm cao.
 Mô tả đối lập có thể loại cả các ảnh có ích trong bối cảnh giao thông hỗn hợp.
 
-## Các ca cần nhóm ưu tiên xem lại
+## Các ca có thể trao đổi trong demo
 
 `img-3861b224c1ba9bc5`, `img-d9e8f2f95b4156b6`, `img-157ff9428c64ee20`,
 `img-887aae91a1be6fe4`, `img-389e5da5dac690f3`, `img-8a4432e964b70d8d`,
@@ -51,7 +57,7 @@ không sử dụng các nhóm ước lượng này để tuyên bố không rò 
 
 ## Bước tiếp theo
 
-1. Hai thành viên rà soát nhãn theo cùng tiêu chí, ưu tiên các ca chưa rõ.
+1. Nhóm đã xuất đủ 39 nhãn; dùng các ca chưa rõ để trao đổi và giải thích trong demo.
 2. Trong **thí nghiệm mới**, thử yêu cầu điểm mục tiêu tối thiểu hoặc giảm trọng số
    đối lập; chọn tham số trên dev, không dùng nhãn top-K của lần này để báo kết quả mới.
 3. Thử detector người như bước kiểm phụ, vẫn phân biệt người đi bộ với người đi xe.

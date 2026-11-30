@@ -1,0 +1,24 @@
+{
+  "imported_on": "2026-11-30",
+  "source_filename": "review.csv",
+  "source_sha256": "70cacab919593088194a4f83befddde5959354aadc6a0ca26003b379d1a0f53e",
+  "rows": 39,
+  "labels": {
+    "true": 19,
+    "false": 20
+  },
+  "recorded_reviewers": {
+    "Vũ Tiến Vinh": 19,
+    "Lê Văn Khởi": 20
+  },
+  "label_changes_from_codex": [
+    {
+      "sample_id": "img-3dae62a78a8546a6",
+      "previous": "true",
+      "current": "false",
+      "reason": "Người kiểm xác nhận ảnh không đủ bằng chứng đáp ứng tiêu chí người thật đứng hoặc đi bộ trên mặt đất trong cảnh đường phố; lựa chọn khác nhãn Codex ban đầu."
+    }
+  ],
+  "review_process": "User exported CSV after explicit confirmations in HTML reviewer. Names were prefilled by assignment; reasons may reuse AI suggestions. This is not evidence of two independent annotators.",
+  "demo_status": "not_recorded"
+}
