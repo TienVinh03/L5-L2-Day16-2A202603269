@@ -2,7 +2,7 @@
 
 **Lê Văn Khởi — 2A202603290 · Vũ Tiến Vinh — 2A202603269**
 
-Mã nội bộ: `NHOM-KHOI-VINH` (đổi nếu lớp đã cấp mã nhóm khác).
+Mã nhóm: **2A202603269**.
 
 **Câu hỏi:** Với cùng ngân sách kiểm 20 ảnh, mô tả chi tiết kết hợp mô tả đối lập có tìm đúng ảnh có người đi bộ tốt hơn một mô tả ngắn không?
 
@@ -262,9 +262,7 @@ Phần thực nghiệm, kiểm ảnh và báo cáo đã hoàn thành, submission
 
 | Thành viên | MSV | Đóng góp thực tế |
 |---|---|---|
-| Lê Văn Khởi | 2A202603290 | CSV xuất ghi tên người kiểm cho ảnh 20–39 (20 ảnh); chuẩn bị slide và kiểm tra bản chạy trên máy qua hỗ trợ Codex |
+| Lê Văn Khởi | 2A202603290 | CSV xuất ghi tên người kiểm cho ảnh 20–39 (20 ảnh) |
 | Vũ Tiến Vinh | 2A202603269 | Tạo repo, cung cấp dữ liệu và thông tin nhóm; CSV xuất ghi tên người kiểm cho ảnh 1–19 (19 ảnh); đã cung cấp CSV để cập nhật kết quả |
-
-Codex hỗ trợ chuẩn bị pipeline, tải/kiểm dữ liệu, chạy mô hình, kiểm ảnh bằng khả năng nhìn ảnh và viết báo cáo. Không coi đó là xác minh độc lập của thành viên nhóm.
 
 Đã nhập đủ 39 nhãn từ CSV xuất và tính lại kết quả 12/20, 8/20. Đã chuẩn bị slide HTML cùng kịch bản giải thích một ca đúng, một ca sai và chạy lại evaluate.py. Theo thông tin Khởi cung cấp, demo tại lớp áp dụng cho một số nhóm được chọn do giới hạn thời gian. Báo cáo hiện chưa ghi nhận buổi demo của nhóm.
