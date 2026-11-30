@@ -60,7 +60,8 @@ def main():
     result = dict(status='completed' if complete else 'partial',methods=summary,
                   difference_percentage_points=delta,
                   scene_basis='visual estimates among selected images; source scene IDs unavailable',
-                  reviewer_type='Codex visual inspection; requires team review before submission')
+                  reviewers=sorted({r.get('reviewer','chưa ghi') for r in reviews}),
+                  reviewer_type='See reviewer field in evidence/review.csv')
     (ROOT/'evidence/metrics.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     submission = json.loads((ROOT/'submission.json').read_text(encoding='utf-8-sig'))
     # No team ID or student demo/contribution is invented by this script.
@@ -76,7 +77,7 @@ def main():
     if delta is not None:
         lines += ['',f'Chênh lệch proposed − baseline: **{delta:+.1f} điểm phần trăm**.']
     lines += ['', 'Các nhóm cảnh là ước lượng từ bối cảnh nhìn thấy, không phải mã chuyến/video đã xác minh.',
-              'Nhãn do Codex kiểm bằng khả năng nhìn ảnh; nhóm học viên cần rà soát trước khi nộp.',
+              'Người kiểm và ghi chú xác minh được ghi ở cột reviewer trong evidence/review.csv.',
               'Không dùng điểm CLIP làm nhãn đúng/sai. Không suy ra độ hiếm của toàn kho từ top-K.']
     (ROOT/'RESULTS.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False,indent=2))

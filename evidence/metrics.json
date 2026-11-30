@@ -22,5 +22,8 @@
   ],
   "difference_percentage_points": -25.0,
   "scene_basis": "visual estimates among selected images; source scene IDs unavailable",
-  "reviewer_type": "Codex visual inspection; requires team review before submission"
+  "reviewers": [
+    "Codex visual inspection; team review pending"
+  ],
+  "reviewer_type": "See reviewer field in evidence/review.csv"
 }

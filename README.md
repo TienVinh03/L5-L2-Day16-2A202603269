@@ -34,16 +34,15 @@ Chưa đo độ phổ biến bằng một mẫu ngẫu nhiên có xác minh riê
 
 ## Dữ liệu và quyền sử dụng
 
-Snapshot ngày **2026-11-30, Asia/Saigon**. Bốn nguồn người dùng cung cấp:
+Snapshot ngày **2026-11-30, Asia/Saigon**. Ba nguồn được sử dụng:
 
 | Nguồn | Link |
 |---|---|
 | 180anhGiaoThongBinhThuong | [Drive](https://drive.google.com/drive/folders/1Jr9deXKCq8qmtY1ljo8fsvIFpS8LfLKG) |
 | 838 ảnh đạt chuẩn | [Drive](https://drive.google.com/drive/folders/1jjD1BGxkRXxMjemgEqrA5iJAnUbcKicp) |
 | Biển báo + đèn giao thông | [Drive](https://drive.google.com/drive/folders/1rD0XzjG7JytrmjhU58BdjfPtzq9bfFfC) |
-| caKHo | [Drive](https://drive.google.com/drive/folders/1In-cG7jnUPmdoFvoGgfqZRgS2G9JXQiH) |
 
-Lần truy cập công khai này caKHo không trả về tệp; không kết luận thư mục thực tế trống. **Đã tải 1.373 tệp ảnh; còn 953 ảnh khác nhau, gồm 136 dev và 817 pool; không có ảnh tải lỗi.** Trạng thái từng nguồn ở [source_status.json](evidence/source_status.json); số ảnh sau làm sạch ở [data_summary.json](evidence/data_summary.json).
+Bỏ caKHo khỏi phạm vi theo yêu cầu nhóm; thư mục này không đóng góp ảnh vào lần chạy đã báo cáo. **Đã tải 1.373 tệp ảnh; còn 953 ảnh khác nhau, gồm 136 dev và 817 pool; không có ảnh tải lỗi.** Trạng thái từng nguồn ở [source_status.json](evidence/source_status.json); số ảnh sau làm sạch ở [data_summary.json](evidence/data_summary.json).
 
 Quy trình chuẩn bị:
 
@@ -108,6 +107,143 @@ Các ca sai thực tế ở [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md). Giới hạn
 - Các ảnh cùng cảnh có thể làm kết quả tập trung. Cần ID chuyến và kiểm theo cảnh trong lần tiếp theo.
 
 Nếu thử prompt mới, dùng dev và tạo thí nghiệm mới, giữ nguyên kết quả lần này.
+
+## Hướng dẫn rà soát nhãn và demo thực tế
+
+### 1. Phân công đề xuất, chưa phải đóng góp đã thực hiện
+
+- Khởi kiểm các ảnh số 1–20 trong bảng dưới; Vinh kiểm các ảnh số 21–39.
+- Sau đó đổi chéo các ca khó hoặc bất đồng. Nếu cả hai cùng xem và thống nhất thì ghi cả hai tên.
+- Không thay câu mô tả hoặc danh sách top-K trong lần rà soát nhãn này.
+
+### 2. Xem và sửa nhãn
+
+Có **39 ảnh khác nhau**, dùng chung cho **40 kết quả** của hai phương pháp.
+Bấm **Ảnh gốc** trong bảng dưới. Xem toàn ảnh, phóng to vùng có người; không suy từ điểm CLIP.
+Có thể dùng bảng ảnh ở evidence/examples để định vị, nhưng ảnh gốc mới là căn cứ kiểm chi tiết.
+
+Quy tắc giữ nguyên từ trước thí nghiệm:
+
+| Giá trị trong verified | Khi nào điền |
+|---|---|
+| `true` | Nhìn rõ ít nhất một người thật đi bộ hoặc đứng trên mặt đất trong cảnh đường phố, kể cả vỉa hè. |
+| `false` | Đã xem nhưng không đáp ứng tiêu chí: chỉ có người ngồi trên xe, người ngồi trong quán, ma-nơ-canh, hình quảng cáo; hoặc quá mờ để xác nhận. Ghi rõ lý do chưa đủ bằng chứng. |
+| Để trống | Chưa kiểm hoặc chưa thống nhất nhãn. Script sẽ ghi kết quả chưa đầy đủ, không tự tính là false. |
+
+Không cần thấy người đang chuyển động. Một ảnh có cả người đi xe và người đứng trên vỉa hè vẫn là true.
+Khi chỉ có người ngồi ở quán thì false vì tình huống đã chốt yêu cầu đứng hoặc đi bộ.
+
+Mở **evidence/review.csv** bằng Excel (nếu chữ lỗi: Data → From Text/CSV, chọn UTF-8)
+hoặc trình soạn thảo. Chỉ sửa các trường sau rồi lưu **CSV UTF-8**, giữ tiêu đề cột:
+
+- `verified`: true/false hoặc trống theo bảng trên.
+- `reason`: viết điều nhìn thấy và vị trí; ví dụ “Người áo trắng đứng trên vỉa hè bên phải”.
+- `reviewer`: tên người thực sự kiểm; ví dụ `Lê Văn Khởi` hoặc `Lê Văn Khởi; Vũ Tiến Vinh`.
+- `scene_id`: giữ mã tạm nếu đồng ý; hai ảnh cùng bối cảnh rõ thì dùng chung mã. Không xác định được thì `unknown`.
+
+Không đổi sample_id, không xóa dòng, không sửa trực tiếp selected.csv hoặc metrics.json.
+Các mã scene-est hiện tại là ước lượng, không phải bằng chứng các ảnh thuộc các chuyến độc lập.
+Dòng CSV mẫu sau minh họa cách ghi sau khi đã tự xem đúng ảnh:
+
+```csv
+sample_id,verified,reason,scene_id,reviewer
+img-996368a0ba3c07f9,true,Người mặc đồ trắng đứng trên vỉa hè bên phải,scene-est-028,Vũ Tiến Vinh
+```
+
+Bảy ca cần ưu tiên phóng ảnh và trao đổi: **1, 14, 23, 25, 33, 34, 36**.
+Nhãn bên dưới là nhãn Codex ban đầu để tham khảo; đừng chỉ chép lại mà chưa mở ảnh.
+
+<details>
+<summary>Bấm để mở bảng 39 ảnh và link ảnh gốc</summary>
+
+| Số | sample_id | Nhãn ban đầu | Ảnh gốc |
+|---:|---|---|---|
+| 1 | `img-3861b224c1ba9bc5` | false | [Ảnh gốc](https://drive.google.com/file/d/1IEzkB_QYpn6NQFzpzT2wN0qwrJuKR5Bd/view) |
+| 2 | `img-1bffce57dfe74e93` | false | [Ảnh gốc](https://drive.google.com/file/d/1MkgH52E9l9zgcfVxl7hgAshm0B0SumLI/view) |
+| 3 | `img-b25fd2e1561f8291` | false | [Ảnh gốc](https://drive.google.com/file/d/1LT3icj9lQQCLDe8OsPYVvk2hRGDgYx1a/view) |
+| 4 | `img-876c02ed4cffebd0` | true | [Ảnh gốc](https://drive.google.com/file/d/1gGfI3eG7QGdVUg5mo46k59l6UYNMykIC/view) |
+| 5 | `img-f58d4056c742d6e0` | false | [Ảnh gốc](https://drive.google.com/file/d/1K5f4vafIAY-8OFpxcWG2C4BQWZPDsZq9/view) |
+| 6 | `img-86f6b66133e1082b` | true | [Ảnh gốc](https://drive.google.com/file/d/1jxbv86S9kxbUzDEtKBcGQCd3LdXPSXFT/view) |
+| 7 | `img-3fe87c5ef2f24b2a` | true | [Ảnh gốc](https://drive.google.com/file/d/16EnXQ4Z4zSjqFswHDKl3wtjv2QGw9Kni/view) |
+| 8 | `img-3b68a7a642b6d89c` | true | [Ảnh gốc](https://drive.google.com/file/d/1ifO8Z8vM39zJEKlK3ulruhS1j68nyCuf/view) |
+| 9 | `img-3dae62a78a8546a6` | true | [Ảnh gốc](https://drive.google.com/file/d/1VJdfH9cNeDs7ENXGsprBiohtt_RmngXt/view) |
+| 10 | `img-0aaefa4f8439e0a6` | true | [Ảnh gốc](https://drive.google.com/file/d/1G7-aZ-U248sTxPZ6TuQN8DmnYVwnrFEg/view) |
+| 11 | `img-af4c47791e415a6b` | false | [Ảnh gốc](https://drive.google.com/file/d/1df0pqw9pHr81o1jYBhFXAOOApGhRKsSV/view) |
+| 12 | `img-e27641bc14b793bf` | true | [Ảnh gốc](https://drive.google.com/file/d/1XIFcCNgLO2GIR6iGBW0Q8x8_pSCg0ItM/view) |
+| 13 | `img-e9e3ee294e0bc217` | true | [Ảnh gốc](https://drive.google.com/file/d/16Cw8mPPRE-w-zOUQVKYojYMpFxq9qDye/view) |
+| 14 | `img-d9e8f2f95b4156b6` | false | [Ảnh gốc](https://drive.google.com/file/d/1sv7M9aN4cRRvovGObi_TraSvWeDnecQN/view) |
+| 15 | `img-3726bbf300ac92e0` | true | [Ảnh gốc](https://drive.google.com/file/d/10v5a_7IiKt3jVMH46aLtqkEq1vZkyFKy/view) |
+| 16 | `img-9d0e49c6d612d3bc` | false | [Ảnh gốc](https://drive.google.com/file/d/1ysFr8btLaictb77POh2H8Q30LeAQwIl6/view) |
+| 17 | `img-08d1ce2cd0e07479` | false | [Ảnh gốc](https://drive.google.com/file/d/19cqRGyiOFos04rcnefOkOra5As2RDbKI/view) |
+| 18 | `img-5aeb509ea75e2c9f` | true | [Ảnh gốc](https://drive.google.com/file/d/1W2FJ5Dez_mYoRFVuK5s0mtXbUrNlwIJP/view) |
+| 19 | `img-cbd2bc7e50f45fa0` | true | [Ảnh gốc](https://drive.google.com/file/d/1AJAJm_R-vcvsTp04hCkLFqcrsaetdlUc/view) |
+| 20 | `img-fa915641d70d2712` | false | [Ảnh gốc](https://drive.google.com/file/d/1I0OcPLwj_BiFdthL0udKgD44M_5ULGhu/view) |
+| 21 | `img-6543d5ce6f8fd1c6` | false | [Ảnh gốc](https://drive.google.com/file/d/11WYDuXxrOD-7d_tWTJ2A02uEvcfGAANV/view) |
+| 22 | `img-2f6aeb3241ac0828` | false | [Ảnh gốc](https://drive.google.com/file/d/1uyLEHYoTmGCHgDNVWPsohnAYaX0zev3Y/view) |
+| 23 | `img-157ff9428c64ee20` | false | [Ảnh gốc](https://drive.google.com/file/d/19L6NXR6Xatte3JLUba4z_evgfe4Nc9Kg/view) |
+| 24 | `img-4f3b80cf3703e330` | false | [Ảnh gốc](https://drive.google.com/file/d/162F_uwUPlJ0hz-4ralDmkfpr6jdD8sYy/view) |
+| 25 | `img-887aae91a1be6fe4` | false | [Ảnh gốc](https://drive.google.com/file/d/1OZ_2TcCqvncD_HT_SbmzyJ5MWEOC9Rv2/view) |
+| 26 | `img-45c1546771b7daaf` | true | [Ảnh gốc](https://drive.google.com/file/d/18ioUpjON5kJ-U8cbvPaLJuCQoUZumiAL/view) |
+| 27 | `img-0af102b9828d7e8f` | true | [Ảnh gốc](https://drive.google.com/file/d/197wf6eAPEYYujqOw15wtX1g0boOyWT6-/view) |
+| 28 | `img-996368a0ba3c07f9` | true | [Ảnh gốc](https://drive.google.com/file/d/1c2NKzQj6ruCW3TB1FI9topodnFkBAx0x/view) |
+| 29 | `img-a061c4cbd159cbe0` | false | [Ảnh gốc](https://drive.google.com/file/d/1blrGd0bteC1WYmG47nNx5y-rdFu-6x1C/view) |
+| 30 | `img-c4ccd7a20b45bb7d` | true | [Ảnh gốc](https://drive.google.com/file/d/1g1p6SQZg_8FGRZeZTMZMz160T50tWzG-/view) |
+| 31 | `img-466644b555719c48` | false | [Ảnh gốc](https://drive.google.com/file/d/1Fyjt2ujPW5Zs7eI7ebw3UKCXZhowDEhd/view) |
+| 32 | `img-c191c74345c37d40` | true | [Ảnh gốc](https://drive.google.com/file/d/1pHCjOyeo12odun-i7_C0p0LHsMTk7tA7/view) |
+| 33 | `img-389e5da5dac690f3` | false | [Ảnh gốc](https://drive.google.com/file/d/1dgEYbz9OfuGtfbC1uGEg4xXAboqlc_xk/view) |
+| 34 | `img-8a4432e964b70d8d` | false | [Ảnh gốc](https://drive.google.com/file/d/1CzDS8HZPH6xw_QMCYBXikThZlcLrjrzo/view) |
+| 35 | `img-710a2a2b86ca6c31` | true | [Ảnh gốc](https://drive.google.com/file/d/1O3c8qVe7eGxJWvdbfvFBtdE9RpXQgMeH/view) |
+| 36 | `img-2fa2d6b7d502187b` | false | [Ảnh gốc](https://drive.google.com/file/d/1rxyG5tAp6NsQny_EEBMMk2bn_uah6EKn/view) |
+| 37 | `img-b2d2ffd111350469` | true | [Ảnh gốc](https://drive.google.com/file/d/132KWHd73mlucZBLrGEaKn8W5eG7jWeS-/view) |
+| 38 | `img-d80b90069ed9dcd8` | true | [Ảnh gốc](https://drive.google.com/file/d/1s_OlaIG57C_lFJf6zJuQ-iYOmbkUHXeJ/view) |
+| 39 | `img-65c6da9190d902cd` | true | [Ảnh gốc](https://drive.google.com/file/d/1DknTGg2Uvf5QfjNob6DD9mrsmnK4RXsf/view) |
+
+</details>
+
+### 3. Tạo lại kết quả từ nhãn đã kiểm
+
+Bản repo đã nằm trên máy tại `C:/Users/vinht/OneDrive/Documents/ChatGPT/LapDay16-2A202603269`.
+Mở PowerShell và chạy:
+
+```powershell
+Set-Location 'C:/Users/vinht/OneDrive/Documents/ChatGPT/LapDay16-2A202603269'
+python scripts/evaluate.py
+```
+
+Không cần tải lại ảnh hoặc chạy lại CLIP cho bước này. Script tạo lại selected.csv,
+metrics.json và RESULTS.md từ cùng danh sách đã khóa. Kiểm xem mỗi cách có checked=20.
+Nếu còn ô verified trống, hoàn tất kiểm trước khi công bố P@20.
+Nếu nhãn thay đổi, cập nhật số liệu và các ví dụ liên quan trong ERROR_ANALYSIS.md;
+không giữ diễn giải 65%/40% cũ nếu kết quả mới khác.
+
+### 4. Bổ sung đóng góp thật
+
+Sau khi hoàn thành, thay nội dung cột Đóng góp thực tế bên dưới, ví dụ theo cấu trúc:
+
+> Kiểm ảnh số … đến …; trao đổi/giải quyết các ca …; kiểm tra …; trình bày phần … trong demo.
+
+Chỉ ghi việc đã làm. Nếu dùng cách chia ở bước 1 thì sau khi thực hiện có thể ghi
+Khởi rà soát ảnh 1–20, Vinh rà soát ảnh 21–39 và chạy lại đánh giá. Nếu phân công khác,
+ghi theo thực tế. Giữ phần ghi nhận công cụ Codex.
+
+### 5. Demo 3–5 phút
+
+1. **30 giây:** nêu tình huống và tiêu chí true/false, giới thiệu hai phương pháp.
+2. **1 phút:** mở một ảnh đúng, một ảnh nhầm người đi xe và một ảnh khó; giải thích nhãn.
+   Có thể dùng baseline hạng 1, baseline hạng 8, proposed hạng 16.
+3. **1 phút:** mở review.csv, chỉ ra nhãn/lý do/người kiểm. Chạy `python scripts/evaluate.py` trực tiếp.
+4. **1 phút:** mở RESULTS.md vừa tạo. Đọc số đúng/K, P@20 và chênh lệch theo điểm phần trăm.
+   Nêu đúng kết quả đang có, kể cả khi proposed kém hơn.
+5. **30 giây:** nêu một giới hạn và hướng cải tiến cho thí nghiệm sau.
+
+Khởi có thể trình bày tiêu chí và các ca ảnh, Vinh chạy lệnh và giải thích kết quả;
+đây chỉ là phân công gợi ý. Quay màn hình hoặc lưu ảnh chụp nếu lớp yêu cầu minh chứng.
+Sau demo, ghi tại mục Demo và đóng góp: ngày/giờ thực hiện, ai làm phần nào, lệnh chạy,
+ảnh đã giải thích và link/tệp minh chứng nếu có. Không tự ghi đã demo trước khi làm.
+
+Khi đã kiểm đủ nhãn, cập nhật đóng góp/demo, kiểm lại quyền và các mục báo cáo,
+đổi `status` trong submission.json từ `partial` sang `completed`. Giữ schema và track B.
+Đẩy các tệp đã sửa lên repo; không đưa thư mục data chứa ảnh gốc lên Git.
 
 ## Demo và đóng góp
 

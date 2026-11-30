@@ -1,6 +1,6 @@
 # Quyền sử dụng
 
-Ngày 2026-11-30, người dùng cung cấp bốn link Drive và xác nhận:
+Ngày 2026-11-30, người dùng cung cấp các link Drive (chỉ dùng ba nguồn; bỏ caKHo theo yêu cầu người dùng) và xác nhận:
 
 > Được làm lab và đăng ảnh minh họa lên GitHub.
 

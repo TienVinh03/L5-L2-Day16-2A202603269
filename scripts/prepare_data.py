@@ -16,7 +16,6 @@ SOURCES = {
     "1Jr9deXKCq8qmtY1ljo8fsvIFpS8LfLKG": "180anhGiaoThongBinhThuong",
     "1jjD1BGxkRXxMjemgEqrA5iJAnUbcKicp": "838 ảnh đạt chuẩn",
     "1rD0XzjG7JytrmjhU58BdjfPtzq9bfFfC": "Biển báo + đèn giao thông",
-    "1In-cG7jnUPmdoFvoGgfqZRgS2G9JXQiH": "caKHo",
 }
 
 

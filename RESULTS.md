@@ -8,5 +8,5 @@
 Chênh lệch proposed − baseline: **-25.0 điểm phần trăm**.
 
 Các nhóm cảnh là ước lượng từ bối cảnh nhìn thấy, không phải mã chuyến/video đã xác minh.
-Nhãn do Codex kiểm bằng khả năng nhìn ảnh; nhóm học viên cần rà soát trước khi nộp.
+Người kiểm và ghi chú xác minh được ghi ở cột reviewer trong evidence/review.csv.
 Không dùng điểm CLIP làm nhãn đúng/sai. Không suy ra độ hiếm của toàn kho từ top-K.
