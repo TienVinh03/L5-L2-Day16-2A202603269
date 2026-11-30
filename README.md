@@ -112,18 +112,18 @@ Nếu thử prompt mới, dùng dev và tạo thí nghiệm mới, giữ nguyên
 
 **Cách trực quan:** tải [review_day16_B.html](review_day16_B.html) bằng nút Download raw file của GitHub, rồi mở bằng Chrome/Edge. File chứa sẵn 39 ảnh, chạy ngoại tuyến, không cần Python hay đăng nhập để nhận xét.
 
-1. Chọn ảnh và người kiểm, chọn Đạt/Không đạt; nhận xét có thể để trống để dùng lý do gợi ý. Bấm **Xác nhận & ảnh tiếp**.
+1. Người kiểm được điền sẵn: **Vinh ảnh 1–19, Khởi ảnh 20–39**; nhãn Đạt/Không đạt theo đề xuất Codex. Xem ảnh, sửa nếu cần rồi bấm **Xác nhận & ảnh tiếp**. Để trống nhận xét để dùng lý do gợi ý.
 2. Bấm **Lưu bản dự phòng** để giữ tiến độ thành file JSON. **Mở bản dự phòng** để tiếp tục trên trình duyệt/máy khác; thao tác này thay tiến độ hiện tại, không tự gộp hai người.
 3. Bấm **Xuất review.csv**. Chép CSV tải về vào `evidence/review.csv`, rồi chạy `python scripts/evaluate.py`.
 
-Tiến độ chỉ lưu trong trình duyệt hiện tại khi được hỗ trợ; nên tải bản dự phòng sau mỗi buổi. Ảnh chưa xác nhận có verified để trống khi xuất CSV. Công cụ không tự sửa repo/GitHub. Không có nhãn người dùng nào được gán sẵn. Nếu nhận xét trống và nhãn trùng Codex, dùng lý do Codex; nếu nhãn khác, dùng câu xác nhận theo nhãn bạn chọn để tránh sao chép lý do mâu thuẫn. Nhận xét tự nhập luôn được giữ nguyên.
+Tiến độ chỉ lưu trong trình duyệt hiện tại khi được hỗ trợ; nên tải bản dự phòng sau mỗi buổi. Ảnh chưa xác nhận có verified để trống khi xuất CSV. Công cụ không tự sửa repo/GitHub. Tên người kiểm và nhãn đề xuất được điền sẵn nhưng chưa được tính là đã kiểm cho tới khi người dùng bấm xác nhận. Tiến độ đã xác nhận trước đó được giữ nguyên; bản nháp cũ chỉ bổ sung các ô trống, không ghi đè nội dung đã nhập. Nếu nhận xét trống và nhãn trùng Codex, dùng lý do Codex; nếu nhãn khác, dùng câu xác nhận theo nhãn bạn chọn để tránh sao chép lý do mâu thuẫn. Nhận xét tự nhập luôn được giữ nguyên.
 
 Tạo lại HTML sau khi có ảnh gốc: `python scripts/build_reviewer.py`. Kiểm logic giao diện: `node tests/test_reviewer.cjs`.
 
 
 ### 1. Phân công đề xuất, chưa phải đóng góp đã thực hiện
 
-- Khởi kiểm các ảnh số 1–20 trong bảng dưới; Vinh kiểm các ảnh số 21–39.
+- Vinh kiểm các ảnh số 1–19 trong bảng dưới; Khởi kiểm các ảnh số 20–39.
 - Sau đó đổi chéo các ca khó hoặc bất đồng. Nếu cả hai cùng xem và thống nhất thì ghi cả hai tên.
 - Không thay câu mô tả hoặc danh sách top-K trong lần rà soát nhãn này.
 
@@ -234,7 +234,7 @@ Sau khi hoàn thành, thay nội dung cột Đóng góp thực tế bên dưới
 > Kiểm ảnh số … đến …; trao đổi/giải quyết các ca …; kiểm tra …; trình bày phần … trong demo.
 
 Chỉ ghi việc đã làm. Nếu dùng cách chia ở bước 1 thì sau khi thực hiện có thể ghi
-Khởi rà soát ảnh 1–20, Vinh rà soát ảnh 21–39 và chạy lại đánh giá. Nếu phân công khác,
+Vinh rà soát ảnh 1–19 và chạy lại đánh giá, Khởi rà soát ảnh 20–39. Nếu phân công khác,
 ghi theo thực tế. Giữ phần ghi nhận công cụ Codex.
 
 ### 5. Demo 3–5 phút
