@@ -28,5 +28,17 @@ assert.equal(run("validBackup({schema:'day16-review-v1',items:{}})"),false);
 run("show(DATA[0].id);change('reason','Sửa nhận xét')");
 assert.equal(run('state[DATA[0].id].confirmed'),false,'editing requires reconfirmation');
 assert.equal(run("makeCSV().includes('\"true\"')"),false);
+// Empty and whitespace-only reasons fall back at explicit confirmation only.
+run("show(DATA[1].id);change('reviewer','QA ONLY');change('verified',DATA[1].ai.verified);change('reason','   ');document.getElementById('confirm').onclick();");
+assert.equal(run('state[DATA[1].id].confirmed'),true);
+assert.equal(run('state[DATA[1].id].reason'),items[1].ai.reason.trim());
+// Opposing labels must never inherit a contradictory AI observation.
+run("show(DATA[2].id);change('reviewer','QA ONLY');change('verified',DATA[2].ai.verified==='true'?'false':'true');change('reason','');document.getElementById('confirm').onclick();");
+assert.equal(run('state[DATA[2].id].confirmed'),true);
+assert.notEqual(run('state[DATA[2].id].reason'),items[2].ai.reason);
+assert.ok(run("state[DATA[2].id].reason.includes('khác nhãn Codex')"));
+// No verdict still cannot be confirmed even when a suggestion is available.
+run("show(DATA[3].id);change('reviewer','QA ONLY');document.getElementById('confirm').onclick();");
+assert.equal(run('state[DATA[3].id].confirmed'),false);
 run("document.getElementById('filter').value='hard'");assert.equal(run('visible().length'),7);
-console.log('PASS: 39 embedded originals, draft export, reviewer validation, confirmation, CSV escaping, backup validation, reconfirmation, hard-case filter');
+console.log('PASS: offline images, draft export, validation, custom reasons, empty-reason fallback, opposite-label consistency, CSV escaping, backups, reconfirmation, filters');
